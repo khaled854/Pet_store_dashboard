@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم — بيتس هوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --s1: #10101a;
+            --s2: #16161f;
+            --s3: #1e1e28;
+            --s4: #262630;
+            --s5: #2e2e3a;
+            --b1: rgba(255, 255, 255, 0.06);
+            --b2: rgba(255, 255, 255, 0.1);
+            --b3: rgba(255, 255, 255, 0.16);
+            --tx: #f0f0f8;
+            --tx2: #9898b0;
+            --tx3: #55556a;
+            --ac: #6c8fff;
+            --ac2: rgba(108, 143, 255, 0.12);
+            --ac3: rgba(108, 143, 255, 0.22);
+            --gr: #34d399;
+            --gr2: rgba(52, 211, 153, 0.1);
+            --gr3: rgba(52, 211, 153, 0.2);
+            --am: #fbbf24;
+            --am2: rgba(251, 191, 36, 0.1);
+            --am3: rgba(251, 191, 36, 0.2);
+            --rd: #f87171;
+            --rd2: rgba(248, 113, 113, 0.1);
+            --rd3: rgba(248, 113, 113, 0.2);
+            --pu: #a78bfa;
+            --pu2: rgba(167, 139, 250, 0.1);
+            --pu3: rgba(167, 139, 250, 0.2);
+            --wa: #25d366;
+            --wa2: rgba(37, 211, 102, 0.1);
+            --r: 12px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--tx);
+            min-height: 100vh;
+            overflow-x: hidden;
+            direction: rtl
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--s1)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--s4);
+            border-radius: 3px
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 240px;
+            background: var(--s1);
+            border-left: 1px solid var(--b1);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .sb-logo {
+            padding: 20px 18px;
+            border-bottom: 1px solid var(--b1);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .sb-logo-ic {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6c8fff, #a78bfa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0
+        }
+
+        .sb-logo-text {
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        .sb-logo-sub {
+            font-size: 11px;
+            color: var(--tx3);
+            margin-top: -1px
+        }
+
+        .sb-nav {
+            flex: 1;
+            padding: 12px 10px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px
+        }
+
+        .sb-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all .18s;
+            color: var(--tx2);
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            width: 100%;
+            text-align: right
+        }
+
+        .sb-item:hover {
+            background: var(--s3);
+            color: var(--tx)
+        }
+
+        .sb-item.act {
+            background: var(--ac2);
+            color: var(--ac)
+        }
+
+        .sb-item .sb-ic {
+            font-size: 17px;
+            width: 22px;
+            text-align: center;
+            flex-shrink: 0
+        }
+
+        .sb-sep {
+            height: 1px;
+            background: var(--b1);
+            margin: 6px 0
+        }
+
+        .sb-section-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--tx3);
+            padding: 8px 12px 4px
+        }
+
+        .sb-footer {
+            padding: 14px;
+            border-top: 1px solid var(--b1)
+        }
+
+        .open-store-btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 9px;
+            background: var(--gr2);
+            border: 1px solid var(--gr3);
+            color: var(--gr);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px
+        }
+
+        .open-store-btn:hover {
+            background: var(--gr);
+            color: #0a0a0f
+        }
+
+        /* ── MAIN ── */
+        .main {
+            margin-right: 240px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column
+        }
+
+        .topbar {
+            height: 60px;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--b1);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 14px;
+            position: sticky;
+            top: 0;
+            z-index: 50
+        }
+
+        .topbar-title {
+            font-size: 17px;
+            font-weight: 700;
+            flex: 1
+        }
+
+        .topbar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .badge-live {
+            background: var(--gr2);
+            color: var(--gr);
+            border: 1px solid var(--gr3)
+        }
+
+        .badge-live::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gr);
+            animation: blink 2s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .2
+            }
+        }
+
+        .content {
+            padding: 24px;
+            flex: 1
+        }
+
+        /* PAGE visibility */
+        .page {
+            display: none
+        }
+
+        .page.active {
+            display: block
+        }
+
+        /* ── STAT CARDS ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px
+        }
+
+        .stat-card {
+            background: var(--s2);
+            border: 1px solid var(--b1);
+            border-radius: var(--r);
+            padding: 18px 20px;
+            transition: border-color .2s, transform .2s;
+            cursor: default
+        }
+
+        .stat-card:hover {
+            border-color: var(--b2);
+            transform: translateY(-2px)
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px
+        }
+
+        .si-blue {
+            background: var(--ac2)
+        }
+
+        .si-green {
+            background: var(--gr2)
+        }
+
+        .si-amber {
+            background: var(--am2)
+        }
+
+        .si-red {
+            background: var(--rd2)
+        }
+
+        .si-pu {
+            background: var(--pu2)
+        }
+
+        .si-wa {
+            background: var(--wa2)
+        }
+
+        .stat-change {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px
+        }
+
+        .ch-up {
+            background: var(--gr2);
+            color: var(--gr)
+        }
+
+        .ch-down {
+            background: var(--rd2);
+            color: var(--rd)
+        }
+
+        .stat-num {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -.03em;
+            line-height: 1;
+            margin-bottom: 4px
+        }
+
+        .stat-lbl {
+            font-size: 12px;
+            color: var(--tx3)
+        }
+
+        /* ── SECTION CARD ── */
+        .sec-card {
+            background: var(--s2);
+            border: 1px solid var(--b1);
+            border-radius: var(--r);
+            overflow: hidden;
+            margin-bottom: 20px
+        }
+
+        .sec-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--b1);
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .sec-title {
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        .sec-body {
+            padding: 20px
+        }
+
+        /* ── TABLE ── */
+        .tbl-wrap {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        th {
+            text-align: right;
+            padding: 10px 14px;
+            color: var(--tx3);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            border-bottom: 1px solid var(--b1);
+            white-space: nowrap
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--b1);
+            color: var(--tx2);
+            vertical-align: middle
+        }
+
+        tr:last-child td {
+            border-bottom: none
+        }
+
+        tr:hover td {
+            background: var(--s3)
+        }
+
+        .td-name {
+            color: var(--tx);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .td-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: var(--s4)
+        }
+
+        .td-badge {
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700
+        }
+
+        .b-new {
+            background: var(--ac2);
+            color: var(--ac)
+        }
+
+        .b-pop {
+            background: var(--am2);
+            color: var(--am)
+        }
+
+        .b-avail {
+            background: var(--gr2);
+            color: var(--gr)
+        }
+
+        .price-cell {
+            color: var(--ac);
+            font-weight: 700
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 6px;
+            align-items: center
+        }
+
+        .btn-edit {
+            padding: 6px 12px;
+            border-radius: 7px;
+            background: var(--ac2);
+            border: 1px solid var(--ac3);
+            color: var(--ac);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .18s;
+            white-space: nowrap
+        }
+
+        .btn-edit:hover {
+            background: var(--ac);
+            color: #fff
+        }
+
+        .btn-del {
+            padding: 6px 10px;
+            border-radius: 7px;
+            background: var(--rd2);
+            border: 1px solid var(--rd3);
+            color: var(--rd);
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all .18s
+        }
+
+        .btn-del:hover {
+            background: var(--rd);
+            color: #fff
+        }
+
+        .btn-toggle {
+            padding: 6px 12px;
+            border-radius: 7px;
+            background: var(--s4);
+            border: 1px solid var(--b2);
+            color: var(--tx2);
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all .18s
+        }
+
+        .btn-toggle:hover {
+            background: var(--s5);
+            color: var(--tx)
+        }
+
+        .btn-toggle.on {
+            background: var(--gr2);
+            border-color: var(--gr3);
+            color: var(--gr)
+        }
+
+        /* ── BUTTONS ── */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: 9px;
+            background: var(--ac);
+            border: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .btn-primary:hover {
+            background: #5a7aff;
+            transform: translateY(-1px)
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 9px;
+            background: var(--s4);
+            border: 1px solid var(--b2);
+            color: var(--tx2);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .btn-secondary:hover {
+            background: var(--s5);
+            color: var(--tx)
+        }
+
+        .btn-danger {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 9px;
+            background: var(--rd2);
+            border: 1px solid var(--rd3);
+            color: var(--rd);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .btn-danger:hover {
+            background: var(--rd);
+            color: #fff
+        }
+
+        .btn-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: 9px;
+            background: var(--gr2);
+            border: 1px solid var(--gr3);
+            color: var(--gr);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .btn-green:hover {
+            background: var(--gr);
+            color: #0a0a0f
+        }
+
+        /* ── FORM / MODAL ── */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 400;
+            background: rgba(0, 0, 0, .8);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px
+        }
+
+        .overlay.open {
+            display: flex
+        }
+
+        .form-box {
+            background: var(--s2);
+            border: 1px solid var(--b2);
+            border-radius: 18px;
+            max-width: 580px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            animation: popIn .28s ease
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(.94) translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .form-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--b1);
+            position: sticky;
+            top: 0;
+            background: var(--s2);
+            z-index: 5
+        }
+
+        .form-title {
+            font-size: 16px;
+            font-weight: 700
+        }
+
+        .form-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--s4);
+            border: 1px solid var(--b2);
+            color: var(--tx2);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .2s
+        }
+
+        .form-close:hover {
+            background: var(--s5);
+            color: var(--tx)
+        }
+
+        .form-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        @media(max-width:500px) {
+            .form-row {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 12px;
+            color: var(--tx3);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            margin-bottom: 6px
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            background: var(--s3);
+            border: 1px solid var(--b2);
+            border-radius: 8px;
+            padding: 10px 13px;
+            color: var(--tx);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s, background .2s;
+            resize: none
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            border-color: var(--ac);
+            background: var(--s4)
+        }
+
+        .form-field input::placeholder,
+        .form-field textarea::placeholder {
+            color: var(--tx3)
+        }
+
+        .form-field select option {
+            background: var(--s3)
+        }
+
+        .form-footer {
+            display: flex;
+            gap: 10px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--b1);
+            justify-content: flex-end
+        }
+
+        /* ── SETTINGS ── */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        @media(max-width:700px) {
+            .settings-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .setting-block {
+            background: var(--s2);
+            border: 1px solid var(--b1);
+            border-radius: var(--r);
+            padding: 20px
+        }
+
+        .setting-block h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .set-field {
+            margin-bottom: 12px
+        }
+
+        .set-field label {
+            display: block;
+            font-size: 12px;
+            color: var(--tx3);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            margin-bottom: 6px
+        }
+
+        .set-field input,
+        .set-field select,
+        .set-field textarea {
+            width: 100%;
+            background: var(--s3);
+            border: 1px solid var(--b2);
+            border-radius: 8px;
+            padding: 10px 13px;
+            color: var(--tx);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s;
+            resize: none
+        }
+
+        .set-field input:focus,
+        .set-field select:focus {
+            border-color: var(--ac)
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--b1)
+        }
+
+        .toggle-row:last-child {
+            border-bottom: none
+        }
+
+        .toggle-lbl {
+            font-size: 14px;
+            color: var(--tx2)
+        }
+
+        .toggle-sw {
+            width: 42px;
+            height: 24px;
+            border-radius: 12px;
+            background: var(--s4);
+            border: 1px solid var(--b2);
+            cursor: pointer;
+            position: relative;
+            transition: background .2s;
+            flex-shrink: 0
+        }
+
+        .toggle-sw::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--tx3);
+            transition: transform .2s, background .2s
+        }
+
+        .toggle-sw.on {
+            background: var(--gr2);
+            border-color: var(--gr3)
+        }
+
+        .toggle-sw.on::after {
+            transform: translateX(-18px);
+            background: var(--gr)
+        }
+
+        .color-preview {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--b2);
+            flex-shrink: 0
+        }
+
+        /* ── ORDERS ── */
+        .order-card {
+            background: var(--s3);
+            border: 1px solid var(--b1);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: border-color .2s
+        }
+
+        .order-card:hover {
+            border-color: var(--b2)
+        }
+
+        .order-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .order-id {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--tx3);
+            font-family: monospace
+        }
+
+        .order-status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700
+        }
+
+        .os-new {
+            background: var(--ac2);
+            color: var(--ac)
+        }
+
+        .os-confirmed {
+            background: var(--gr2);
+            color: var(--gr)
+        }
+
+        .os-cancelled {
+            background: var(--rd2);
+            color: var(--rd)
+        }
+
+        .order-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px
+        }
+
+        .order-item-tag {
+            background: var(--s4);
+            border: 1px solid var(--b1);
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 12px;
+            color: var(--tx2)
+        }
+
+        .order-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .order-meta span {
+            font-size: 13px;
+            color: var(--tx2);
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .order-meta strong {
+            color: var(--tx)
+        }
+
+        .order-total {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ac)
+        }
+
+        /* ── CHARTS ── */
+        .chart-wrap {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            padding: 10px 0
+        }
+
+        .bar {
+            flex: 1;
+            border-radius: 6px 6px 0 0;
+            background: var(--ac2);
+            border: 1px solid var(--ac3);
+            position: relative;
+            transition: all .3s;
+            cursor: default;
+            min-width: 24px
+        }
+
+        .bar:hover {
+            background: var(--ac3)
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -22px;
+            right: 0;
+            left: 0;
+            text-align: center;
+            font-size: 10px;
+            color: var(--tx3);
+            white-space: nowrap
+        }
+
+        .bar-val {
+            position: absolute;
+            top: -20px;
+            right: 0;
+            left: 0;
+            text-align: center;
+            font-size: 10px;
+            color: var(--ac);
+            font-weight: 700
+        }
+
+        .chart-x {
+            display: flex;
+            gap: 8px;
+            padding: 28px 0 4px
+        }
+
+        .chart-x span {
+            flex: 1;
+            text-align: center;
+            font-size: 10px;
+            color: var(--tx3);
+            min-width: 24px
+        }
+
+        /* ── CATS MANAGER ── */
+        .cat-grid-admin {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px
+        }
+
+        .cat-admin-card {
+            background: var(--s3);
+            border: 1px solid var(--b1);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: border-color .2s
+        }
+
+        .cat-admin-card:hover {
+            border-color: var(--b2)
+        }
+
+        .cat-admin-left {
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .cat-em {
+            font-size: 22px
+        }
+
+        .cat-nm {
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .cat-cnt {
+            font-size: 12px;
+            color: var(--tx3)
+        }
+
+        /* ── SEARCH BAR ── */
+        .tbl-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .tbl-search input {
+            background: var(--s3);
+            border: 1px solid var(--b2);
+            border-radius: 8px;
+            padding: 8px 14px;
+            color: var(--tx);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            width: 200px;
+            transition: border-color .2s
+        }
+
+        .tbl-search input:focus {
+            border-color: var(--ac)
+        }
+
+        .tbl-search select {
+            background: var(--s3);
+            border: 1px solid var(--b2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: var(--tx);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            cursor: pointer
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(70px);
+            background: var(--s3);
+            border: 1px solid var(--b2);
+            color: var(--tx);
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 999;
+            transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+            white-space: nowrap;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0)
+        }
+
+        /* ── EMPTY STATE ── */
+        .empty-dash {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--tx3)
+        }
+
+        .empty-dash .eico {
+            font-size: 44px;
+            margin-bottom: 12px;
+            display: block
+        }
+
+        .empty-dash p {
+            font-size: 14px;
+            color: var(--tx2)
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:900px) {
+            .sidebar {
+                transform: translateX(100%);
+                transition: transform .3s
+            }
+
+            .sidebar.mob-open {
+                transform: translateX(0)
+            }
+
+            .main {
+                margin-right: 0
+            }
+
+            .mob-menu-btn {
+                display: flex !important
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        .mob-menu-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: var(--s3);
+            border: 1px solid var(--b2);
+            color: var(--tx2);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all .2s;
+            flex-shrink: 0
+        }
+
+        .mob-menu-btn:hover {
+            background: var(--s4);
+            color: var(--tx)
+        }
+
+        .mob-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            background: rgba(0, 0, 0, .6)
+        }
+
+        .mob-overlay.show {
+            display: block
+        }
+
+        @media(max-width:600px) {
+            .content {
+                padding: 14px
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .sec-head {
+                flex-direction: column;
+                align-items: flex-start
+            }
+        }
+
+        /* ── CONFIRM MODAL ── */
+        .confirm-box {
+            background: var(--s2);
+            border: 1px solid var(--b2);
+            border-radius: 16px;
+            max-width: 380px;
+            width: 100%;
+            padding: 28px;
+            text-align: center;
+            animation: popIn .28s ease
+        }
+
+        .confirm-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+
+        .confirm-box p {
+            font-size: 14px;
+            color: var(--tx2);
+            margin-bottom: 22px;
+            line-height: 1.6
+        }
+
+        .confirm-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center
+        }
+
+        /* progress bar */
+        .prog-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: var(--s4);
+            overflow: hidden;
+            margin-top: 6px
+        }
+
+        .prog-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width .5s ease
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="mob-overlay" id="mobOv" onclick="closeMobMenu()"></div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sb-logo">
+            <div class="sb-logo-ic">🐾</div>
+            <div>
+                <div class="sb-logo-text">بيتس هوم</div>
+                <div class="sb-logo-sub">لوحة التحكم</div>
+            </div>
+        </div>
+        <nav class="sb-nav">
+            <div class="sb-section-lbl">الرئيسية</div>
+            <button class="sb-item act" onclick="goPage('overview',this)"><span class="sb-ic">📊</span> نظرة
+                عامة</button>
+
+            <div class="sb-sep"></div>
+            <div class="sb-section-lbl">المتجر</div>
+            <button class="sb-item" onclick="goPage('animals',this)"><span class="sb-ic">🐾</span> الحيوانات</button>
+            <button class="sb-item" onclick="goPage('categories',this)"><span class="sb-ic">📂</span> الأقسام</button>
+            <button class="sb-item" onclick="goPage('orders',this)"><span class="sb-ic">📦</span> الطلبات <span
+                    id="ordBadge"
+                    style="margin-right:auto;background:var(--rd);color:#fff;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700;display:none">0</span></button>
+
+            <div class="sb-sep"></div>
+            <div class="sb-section-lbl">الإعدادات</div>
+            <button class="sb-item" onclick="goPage('settings',this)"><span class="sb-ic">⚙️</span> الإعدادات</button>
+            <button class="sb-item" onclick="goPage('whatsapp',this)"><span class="sb-ic">💬</span> واتساب</button>
+        </nav>
+        <div class="sb-footer">
+            <button class="open-store-btn" onclick="window.open('pet-store.html','_blank')">🛒 فتح المتجر</button>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="topbar">
+            <button class="mob-menu-btn" onclick="openMobMenu()">☰</button>
+            <div class="topbar-title" id="topbarTitle">📊 نظرة عامة</div>
+            <div class="topbar-badge badge-live">مباشر</div>
+            <div style="font-size:12px;color:var(--tx3)" id="topbarTime"></div>
+        </div>
+
+        <div class="content">
+
+            <!-- ── PAGE: OVERVIEW ── -->
+            <div class="page active" id="page-overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon si-blue">🐾</div>
+                            <span class="stat-change ch-up">+2 جديد</span>
+                        </div>
+                        <div class="stat-num" id="s-total">32</div>
+                        <div class="stat-lbl">إجمالي الحيوانات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon si-green">✅</div>
+                            <span class="stat-change ch-up">+5 اليوم</span>
+                        </div>
+                        <div class="stat-num" id="s-avail">32</div>
+                        <div class="stat-lbl">متاح للبيع</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon si-amber">📦</div>
+                            <span class="stat-change ch-up" id="s-orders-ch">0 جديد</span>
+                        </div>
+                        <div class="stat-num" id="s-orders">0</div>
+                        <div class="stat-lbl">الطلبات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon si-pu">💰</div>
+                            <span class="stat-change ch-up">متوسط</span>
+                        </div>
+                        <div class="stat-num" id="s-avgprice">-</div>
+                        <div class="stat-lbl">متوسط السعر (جنيه)</div>
+                    </div>
+                </div>
+
+                <!-- chart + categories -->
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px">
+                    <div class="sec-card">
+                        <div class="sec-head">
+                            <div class="sec-title">📈 توزيع الحيوانات بالأقسام</div>
+                        </div>
+                        <div class="sec-body">
+                            <div class="chart-wrap" id="overviewChart"></div>
+                            <div class="chart-x" id="overviewChartX"></div>
+                        </div>
+                    </div>
+                    <div class="sec-card">
+                        <div class="sec-head">
+                            <div class="sec-title">🏷️ الأقسام</div>
+                        </div>
+                        <div class="sec-body" style="padding:12px" id="overviewCats"></div>
+                    </div>
+                </div>
+
+                <!-- recent animals -->
+                <div class="sec-card" style="margin-top:16px">
+                    <div class="sec-head">
+                        <div class="sec-title">🐾 أحدث الحيوانات المضافة</div>
+                        <button class="btn-secondary"
+                            onclick="goPage('animals',document.querySelector('[onclick*=animals]'))">عرض الكل</button>
+                    </div>
+                    <div class="tbl-wrap">
+                        <table id="recentAnimals"></table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── PAGE: ANIMALS ── -->
+            <div class="page" id="page-animals">
+                <div class="sec-card">
+                    <div class="sec-head">
+                        <div class="sec-title">🐾 إدارة الحيوانات</div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                            <div class="tbl-search">
+                                <input type="text" id="animalSearch" placeholder="ابحث..."
+                                    oninput="renderAnimalsTable()">
+                                <select id="animalCatFilter" onchange="renderAnimalsTable()">
+                                    <option value="all">كل الأقسام</option>
+                                </select>
+                            </div>
+                            <button class="btn-primary" onclick="openAnimalForm()">+ إضافة حيوان</button>
+                        </div>
+                    </div>
+                    <div class="tbl-wrap">
+                        <table id="animalsTable">
+                            <thead>
+                                <tr>
+                                    <th>الحيوان</th>
+                                    <th>القسم</th>
+                                    <th>السعر</th>
+                                    <th>الشارة</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="animalsTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── PAGE: CATEGORIES ── -->
+            <div class="page" id="page-categories">
+                <div class="sec-card">
+                    <div class="sec-head">
+                        <div class="sec-title">📂 إدارة الأقسام</div>
+                        <button class="btn-primary" onclick="openCatForm()">+ إضافة قسم</button>
+                    </div>
+                    <div class="sec-body">
+                        <div class="cat-grid-admin" id="catsAdminGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── PAGE: ORDERS ── -->
+            <div class="page" id="page-orders">
+                <div class="sec-card">
+                    <div class="sec-head">
+                        <div class="sec-title">📦 الطلبات الواردة</div>
+                        <div style="display:flex;gap:8px">
+                            <button class="btn-secondary" onclick="clearOrders()">🗑 مسح الكل</button>
+                            <button class="btn-green" onclick="exportOrders()">⬇ تصدير</button>
+                        </div>
+                    </div>
+                    <div class="sec-body" id="ordersBody">
+                        <div class="empty-dash"><span class="eico">📦</span>
+                            <p>لا توجد طلبات بعد.<br>الطلبات اللي بتيجي من واتساب هتظهر هنا.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── PAGE: SETTINGS ── -->
+            <div class="page" id="page-settings">
+                <div class="settings-grid">
+                    <div class="setting-block">
+                        <h3>🏪 معلومات المتجر</h3>
+                        <div class="set-field"><label>اسم المتجر</label><input type="text" id="st-name"
+                                value="بيتس هوم"></div>
+                        <div class="set-field"><label>وصف المتجر</label><textarea id="st-desc"
+                                rows="2">متجر الحيوانات الأليفة — أسعار حقيقية من السوق المصري</textarea></div>
+                        <div class="set-field"><label>الدولة / العملة</label>
+                            <select id="st-currency">
+                                <option value="EGP">🇪🇬 جنيه مصري (EGP)</option>
+                                <option value="USD">🇺🇸 دولار (USD)</option>
+                                <option value="SAR">🇸🇦 ريال (SAR)</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" style="margin-top:6px" onclick="saveSetting('store')">💾
+                            حفظ</button>
+                    </div>
+
+                    <div class="setting-block">
+                        <h3>🎨 إعدادات العرض</h3>
+                        <div class="toggle-row"><span class="toggle-lbl">عرض شارة "الأكثر طلباً"</span>
+                            <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+                        </div>
+                        <div class="toggle-row"><span class="toggle-lbl">عرض شارة "جديد"</span>
+                            <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+                        </div>
+                        <div class="toggle-row"><span class="toggle-lbl">عرض شارة "متاح"</span>
+                            <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+                        </div>
+                        <div class="toggle-row"><span class="toggle-lbl">تفعيل البحث الفوري</span>
+                            <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+                        </div>
+                        <div class="toggle-row"><span class="toggle-lbl">تفعيل فلتر السعر</span>
+                            <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+                        </div>
+                        <div class="toggle-row"><span class="toggle-lbl">دعم اللغة الإنجليزية</span>
+                            <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+                        </div>
+                    </div>
+
+                    <div class="setting-block">
+                        <h3>🔢 حدود المتجر</h3>
+                        <div class="set-field"><label>الحد الأقصى لسعر الفلتر (جنيه)</label><input type="number"
+                                id="st-maxprice" value="20000"></div>
+                        <div class="set-field"><label>عدد الحيوانات في الصفحة</label><input type="number"
+                                id="st-perpage" value="32"></div>
+                        <div class="set-field"><label>الترتيب الافتراضي</label>
+                            <select id="st-sort">
+                                <option value="default">افتراضي</option>
+                                <option value="asc">الأرخص أولاً</option>
+                                <option value="desc">الأغلى أولاً</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" style="margin-top:6px" onclick="saveSetting('limits')">💾
+                            حفظ</button>
+                    </div>
+
+                    <div class="setting-block">
+                        <h3>📊 إحصاءات سريعة</h3>
+                        <div id="quickStats" style="display:flex;flex-direction:column;gap:10px"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── PAGE: WHATSAPP ── -->
+            <div class="page" id="page-whatsapp">
+                <div class="settings-grid">
+                    <div class="setting-block">
+                        <h3>💬 إعدادات واتساب</h3>
+                        <div class="set-field">
+                            <label>رقم واتساب المتجر</label>
+                            <input type="tel" id="wa-num" value="201000000000" placeholder="201012345678">
+                        </div>
+                        <div style="font-size:12px;color:var(--tx3);margin-top:-8px;margin-bottom:12px">الرقم بالصيغة
+                            الدولية بدون + (مثال: 201012345678)</div>
+                        <div class="set-field">
+                            <label>تحية الرسالة</label>
+                            <textarea id="wa-greeting" rows="2">🐾 طلب جديد من بيتس هوم</textarea>
+                        </div>
+                        <div class="set-field">
+                            <label>ذيل الرسالة</label>
+                            <textarea id="wa-footer" rows="2">✅ أرجو تأكيد الطلب وتحديد موعد الاستلام</textarea>
+                        </div>
+                        <button class="btn-green" onclick="saveWaSettings()" style="margin-top:6px">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                            </svg>
+                            حفظ إعدادات واتساب
+                        </button>
+                    </div>
+
+                    <div class="setting-block">
+                        <h3>👁 معاينة الرسالة</h3>
+                        <div id="waMsgPreview"
+                            style="background:var(--s3);border-radius:10px;padding:14px;font-size:13px;color:var(--tx2);line-height:1.8;white-space:pre-wrap;direction:rtl;font-family:'Cairo',sans-serif;max-height:320px;overflow-y:auto">
+                        </div>
+                        <button class="btn-secondary" style="margin-top:12px;width:100%" onclick="refreshWaPreview()">🔄
+                            تحديث المعاينة</button>
+                    </div>
+
+                    <div class="setting-block" style="grid-column:1/-1">
+                        <h3>📋 حقول فورم الطلب</h3>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"
+                            id="waFieldsConfig">
+                            <div class="toggle-row"><span class="toggle-lbl">الاسم الكامل *</span>
+                                <div class="toggle-sw on" style="opacity:.5;pointer-events:none"></div>
+                            </div>
+                            <div class="toggle-row"><span class="toggle-lbl">رقم الفون الأول *</span>
+                                <div class="toggle-sw on" style="opacity:.5;pointer-events:none"></div>
+                            </div>
+                            <div class="toggle-row"><span class="toggle-lbl">رقم الفون الثاني</span>
+                                <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                            <div class="toggle-row"><span class="toggle-lbl">العنوان *</span>
+                                <div class="toggle-sw on" style="opacity:.5;pointer-events:none"></div>
+                            </div>
+                            <div class="toggle-row"><span class="toggle-lbl">ملاحظات إضافية</span>
+                                <div class="toggle-sw on" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /content -->
+    </div><!-- /main -->
+
+    <!-- ANIMAL FORM OVERLAY -->
+    <div class="overlay" id="animalOverlay" onclick="closeAnimalForm(event)">
+        <div class="form-box">
+            <div class="form-head">
+                <div class="form-title" id="animalFormTitle">➕ إضافة حيوان جديد</div>
+                <button class="form-close" onclick="closeAnimalForm()">✕</button>
+            </div>
+            <div class="form-body">
+                <input type="hidden" id="af-id">
+                <div class="form-row">
+                    <div class="form-field"><label>الاسم بالعربي</label><input type="text" id="af-ar"
+                            placeholder="مثال: قط شيرازي"></div>
+                    <div class="form-field"><label>الاسم بالإنجليزي</label><input type="text" id="af-en"
+                            placeholder="Persian Cat"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field"><label>القسم</label>
+                        <select id="af-cat">
+                            <option value="cats">قطط</option>
+                            <option value="dogs">كلاب</option>
+                            <option value="birds">طيور</option>
+                            <option value="fish">أسماك</option>
+                            <option value="small">حيوانات صغيرة</option>
+                            <option value="reptiles">زواحف</option>
+                        </select>
+                    </div>
+                    <div class="form-field"><label>السعر (جنيه)</label><input type="number" id="af-price"
+                            placeholder="1500" min="0"></div>
+                </div>
+                <div class="form-field"><label>رابط الصورة</label><input type="url" id="af-img"
+                        placeholder="https://..."></div>
+                <div class="form-row">
+                    <div class="form-field"><label>الوصف بالعربي</label><textarea id="af-dar" rows="2"
+                            placeholder="وصف الحيوان..."></textarea></div>
+                    <div class="form-field"><label>الوصف بالإنجليزي</label><textarea id="af-den" rows="2"
+                            placeholder="Animal description..."></textarea></div>
+                </div>
+                <div class="form-field"><label>الشارة</label>
+                    <select id="af-bdg">
+                        <option value="avail">متاح (أخضر)</option>
+                        <option value="pop">الأكثر طلباً (أصفر)</option>
+                        <option value="new">جديد (أزرق)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-footer">
+                <button class="btn-secondary" onclick="closeAnimalForm()">إلغاء</button>
+                <button class="btn-primary" onclick="saveAnimal()">💾 حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAT FORM -->
+    <div class="overlay" id="catOverlay" onclick="closeCatForm(event)">
+        <div class="form-box" style="max-width:400px">
+            <div class="form-head">
+                <div class="form-title">📂 إضافة قسم جديد</div>
+                <button class="form-close" onclick="closeCatForm()">✕</button>
+            </div>
+            <div class="form-body">
+                <div class="form-field"><label>اسم القسم بالعربي</label><input type="text" id="cf-ar"
+                        placeholder="مثال: قطط"></div>
+                <div class="form-field"><label>اسم القسم بالإنجليزي</label><input type="text" id="cf-en"
+                        placeholder="Cats"></div>
+                <div class="form-row">
+                    <div class="form-field"><label>المفتاح (key)</label><input type="text" id="cf-key"
+                            placeholder="cats" style="direction:ltr"></div>
+                    <div class="form-field"><label>الإيموجي</label><input type="text" id="cf-em" placeholder="🐱"
+                            style="font-size:20px"></div>
+                </div>
+            </div>
+            <div class="form-footer">
+                <button class="btn-secondary" onclick="closeCatForm()">إلغاء</button>
+                <button class="btn-primary" onclick="saveCat()">💾 حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRM OVERLAY -->
+    <div class="overlay" id="confirmOverlay">
+        <div class="confirm-box">
+            <h3 id="confirmTitle">تأكيد الحذف</h3>
+            <p id="confirmMsg">هل أنت متأكد؟</p>
+            <div class="confirm-btns">
+                <button class="btn-secondary"
+                    onclick="document.getElementById('confirmOverlay').classList.remove('open')">إلغاء</button>
+                <button class="btn-danger" id="confirmOkBtn">حذف</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+    <script>
+        // ── DATA (same DATA as pet-store.html — in production load from localStorage/API) ──
+        let ANIMALS = [
+            { id: 1, cat: 'cats', ar: 'قط شيرازي', en: 'Persian Cat', img: 'https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&q=75', dar: 'من أجمل أنواع القطط، فروه كثيف وطباعه هادئة.', den: 'Known for its long silky coat.', price: 1750, bdg: 'pop', active: true },
+            { id: 2, cat: 'cats', ar: 'قطة سيامية', en: 'Siamese Cat', img: 'https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=400&q=75', dar: 'قطة أنيقة بعيون زرقاء.', den: 'Elegant cat with striking blue eyes.', price: 500, bdg: 'avail', active: true },
+            { id: 3, cat: 'cats', ar: 'قطة بريطانية', en: 'British Shorthair', img: 'https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?w=400&q=75', dar: 'قطة هادئة ومتوازنة.', den: 'Calm and balanced cat.', price: 3000, bdg: 'new', active: true },
+            { id: 4, cat: 'cats', ar: 'قطة مين كون', en: 'Maine Coon', img: 'https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?w=400&q=75', dar: 'من أكبر السلالات.', den: 'One of the largest breeds.', price: 5500, bdg: 'new', active: true },
+            { id: 5, cat: 'cats', ar: 'قط بلدي مصري', en: 'Egyptian Street Cat', img: 'https://images.unsplash.com/photo-1472491235688-bdc81bdcda41?w=400&q=75', dar: 'القط المصري الأصيل.', den: 'The authentic Egyptian cat.', price: 150, bdg: 'avail', active: true },
+            { id: 6, cat: 'cats', ar: 'قطة راغدول', en: 'Ragdoll Cat', img: 'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=400&q=75', dar: 'قطة كبيرة هادئة.', den: 'Large, placid cat.', price: 4500, bdg: 'new', active: true },
+            { id: 7, cat: 'dogs', ar: 'كلب هاسكي', en: 'Siberian Husky', img: 'https://images.unsplash.com/photo-1605568427561-40dd23c2acea?w=400&q=75', dar: 'كلب نشيط وودود.', den: 'Active and friendly.', price: 3000, bdg: 'pop', active: true },
+            { id: 8, cat: 'dogs', ar: 'جولدن ريتريفر', en: 'Golden Retriever', img: 'https://images.unsplash.com/photo-1633722715463-d30f4f325e24?w=400&q=75', dar: 'من أكثر الكلاب شهرة.', den: "One of the world's most popular breeds.", price: 4000, bdg: 'pop', active: true },
+            { id: 9, cat: 'dogs', ar: 'جيرمن شيبرد', en: 'German Shepherd', img: 'https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=400&q=75', dar: 'الكلب البوليسي الأشهر.', den: 'Most famous police dog.', price: 3500, bdg: 'avail', active: true },
+            { id: 10, cat: 'dogs', ar: 'كلب بودل', en: 'Poodle', img: 'https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=400&q=75', dar: 'كلب أنيق وذكي.', den: 'Elegant and intelligent.', price: 2500, bdg: 'new', active: true },
+            { id: 11, cat: 'dogs', ar: 'لولو بوميرانيان', en: 'Pomeranian', img: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=75', dar: 'كلب صغير منفوش.', den: 'Small fluffy dog.', price: 600, bdg: 'pop', active: true },
+            { id: 12, cat: 'dogs', ar: 'دوبرمان', en: 'Doberman', img: 'https://images.unsplash.com/photo-1616149594537-04eb39d6efa6?w=400&q=75', dar: 'كلب رشيق وذكي.', den: 'Sleek and intelligent.', price: 1500, bdg: 'avail', active: true },
+            { id: 13, cat: 'birds', ar: 'ببغاء اليكساندر', en: 'Alexandrine Parakeet', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Alexandrine_parakeet_%28Psittacula_eupatria%29_male.jpg/400px-Alexandrine_parakeet_%28Psittacula_eupatria%29_male.jpg', dar: 'من أجمل الببغاوات.', den: 'One of the most beautiful parrots.', price: 1200, bdg: 'pop', active: true },
+            { id: 14, cat: 'birds', ar: 'ببغاء أفريقي رمادي', en: 'African Grey Parrot', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Psittacus_erithacus_-perching_on_tray-8.jpg/400px-Psittacus_erithacus_-perching_on_tray-8.jpg', dar: 'أذكى الببغاوات.', den: 'Most intelligent parrot.', price: 8000, bdg: 'new', active: true },
+            { id: 15, cat: 'birds', ar: 'بادجي', en: 'Budgerigar', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Melopsittacus_undulatus_-_Parakeet.jpg/400px-Melopsittacus_undulatus_-_Parakeet.jpg', dar: 'طائر صغير جميل.', den: 'Small beautiful bird.', price: 80, bdg: 'avail', active: true },
+            { id: 16, cat: 'birds', ar: 'كناري مغني', en: 'Canary', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Serinus_canaria_-Barnsley%2C_South_Yorkshire%2C_England-8.jpg/400px-Serinus_canaria_-Barnsley%2C_South_Yorkshire%2C_England-8.jpg', dar: 'طائر المغني الشهير.', den: 'Famous singing bird.', price: 200, bdg: 'avail', active: true },
+            { id: 17, cat: 'birds', ar: 'طائر الحب', en: 'Lovebird', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Agapornis_roseicollis_-Tanzania-8.jpg/400px-Agapornis_roseicollis_-Tanzania-8.jpg', dar: 'يعيش في أزواج.', den: 'Lives in pairs.', price: 350, bdg: 'pop', active: true },
+            { id: 18, cat: 'birds', ar: 'كوكاتيل', en: 'Cockatiel', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Nymphicus_hollandicus_-_Lutino.jpg/400px-Nymphicus_hollandicus_-_Lutino.jpg', dar: 'طائر ودود.', den: 'Friendly bird.', price: 450, bdg: 'avail', active: true },
+            { id: 19, cat: 'fish', ar: 'سمكة ذهبية', en: 'Goldfish', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Goldfish3.jpg/400px-Goldfish3.jpg', dar: 'من أشهر أسماك الزينة.', den: 'Most popular ornamental fish.', price: 20, bdg: 'avail', active: true },
+            { id: 20, cat: 'fish', ar: 'سمكة بيتا', en: 'Betta Fish', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Betta_fish_%28Betta_splendens%29.jpg/400px-Betta_fish_%28Betta_splendens%29.jpg', dar: 'أجمل أسماك الزينة.', den: 'Most beautiful ornamental fish.', price: 80, bdg: 'pop', active: true },
+            { id: 21, cat: 'fish', ar: 'أسماك النيون', en: 'Neon Tetra', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Neontetras.jpg/400px-Neontetras.jpg', dar: 'خط نيون أزرق ساطع.', den: 'Bright neon stripe.', price: 15, bdg: 'avail', active: true },
+            { id: 22, cat: 'fish', ar: 'سمكة نيمو', en: 'Clownfish / Nemo', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/400px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg', dar: 'الشهيرة بشخصية نيمو.', den: 'Famous as Nemo.', price: 350, bdg: 'pop', active: true },
+            { id: 23, cat: 'fish', ar: 'أوسكار', en: 'Oscar Fish', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Astronotus_ocellatus.jpg/400px-Astronotus_ocellatus.jpg', dar: 'سمكة ذات شخصية قوية.', den: 'Strong personality fish.', price: 120, bdg: 'avail', active: true },
+            { id: 24, cat: 'small', ar: 'هامستر سوري', en: 'Syrian Hamster', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Goldhamster.jpg/400px-Goldhamster.jpg', dar: 'من أكثر الحيوانات شعبية.', den: 'Most popular small pet.', price: 150, bdg: 'pop', active: true },
+            { id: 25, cat: 'small', ar: 'هامستر روسي قزم', en: 'Dwarf Hamster', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Dwarf_hamster_2.jpg/400px-Dwarf_hamster_2.jpg', dar: 'هامستر قزم لطيف.', den: 'Tiny dwarf hamster.', price: 100, bdg: 'avail', active: true },
+            { id: 26, cat: 'small', ar: 'أرنب قزم', en: 'Dwarf Rabbit', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/LionHead3.jpg/400px-LionHead3.jpg', dar: 'أرنب صغير لطيف.', den: 'Small adorable rabbit.', price: 500, bdg: 'pop', active: true },
+            { id: 27, cat: 'small', ar: 'خنزير غيني', en: 'Guinea Pig', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/George_the_guinea_pig.jpg/400px-George_the_guinea_pig.jpg', dar: 'حيوان اجتماعي محبوب.', den: 'Social and beloved.', price: 400, bdg: 'avail', active: true },
+            { id: 28, cat: 'reptiles', ar: 'سلحفاة برية', en: 'Land Tortoise', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Turtle_-_Chobe_National_Park.jpg/400px-Turtle_-_Chobe_National_Park.jpg', dar: 'سلحفاة هادئة.', den: 'Calm tortoise.', price: 300, bdg: 'avail', active: true },
+            { id: 29, cat: 'reptiles', ar: 'سحلية اللحية', en: 'Bearded Dragon', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Pogona_vitticeps_%28Central_bearded_dragon%29.jpg/400px-Pogona_vitticeps_%28Central_bearded_dragon%29.jpg', dar: 'سحلية أليفة وودودة.', den: 'Friendly exotic lizard.', price: 2500, bdg: 'new', active: true },
+            { id: 30, cat: 'reptiles', ar: 'ثعبان الذرة', en: 'Corn Snake', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Pantherophis_guttatus_-_2.jpg/400px-Pantherophis_guttatus_-_2.jpg', dar: 'ثعبان غير سام.', den: 'Non-venomous snake.', price: 1800, bdg: 'new', active: true },
+            { id: 31, cat: 'reptiles', ar: 'حرباء يمنية', en: 'Veiled Chameleon', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Chameleon_Chamaeleo_calyptratus.jpg/400px-Chameleon_Chamaeleo_calyptratus.jpg', dar: 'تغير لونها حسب مزاجها.', den: 'Changes color based on mood.', price: 3500, bdg: 'new', active: true },
+            { id: 32, cat: 'reptiles', ar: 'ضفدع باك مان', en: 'Pacman Frog', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Ceratophrys_ornata.jpg/400px-Ceratophrys_ornata.jpg', dar: 'ضفدع مميز بشكله الدائري.', den: 'Unique round-shaped frog.', price: 900, bdg: 'new', active: true },
+        ];
+
+        let CATS_DEF = [
+            { k: 'cats', ar: 'قطط', en: 'Cats', em: '🐱' },
+            { k: 'dogs', ar: 'كلاب', en: 'Dogs', em: '🐕' },
+            { k: 'birds', ar: 'طيور', en: 'Birds', em: '🦜' },
+            { k: 'fish', ar: 'أسماك', en: 'Fish', em: '🐟' },
+            { k: 'small', ar: 'حيوانات صغيرة', en: 'Small Pets', em: '🐹' },
+            { k: 'reptiles', ar: 'زواحف', en: 'Reptiles', em: '🦎' },
+        ];
+
+        // Simulated orders store
+        let ORDERS = [];
+        let nextId = 33;
+
+        // ── NAVIGATION ──
+        function goPage(name, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.sb-item').forEach(b => b.classList.remove('act'));
+            document.getElementById('page-' + name).classList.add('active');
+            if (btn) btn.classList.add('act');
+            const titles = { overview: '📊 نظرة عامة', animals: '🐾 الحيوانات', categories: '📂 الأقسام', orders: '📦 الطلبات', settings: '⚙️ الإعدادات', whatsapp: '💬 واتساب' };
+            document.getElementById('topbarTitle').textContent = titles[name] || name;
+            if (name === 'overview') renderOverview();
+            if (name === 'animals') renderAnimalsTable();
+            if (name === 'categories') renderCatsAdmin();
+            if (name === 'orders') renderOrders();
+            if (name === 'settings') renderQuickStats();
+            if (name === 'whatsapp') refreshWaPreview();
+            closeMobMenu();
+        }
+
+        // ── CLOCK ──
+        function updateClock() { document.getElementById('topbarTime').textContent = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); }
+        updateClock(); setInterval(updateClock, 30000);
+
+        // ── OVERVIEW ──
+        function renderOverview() {
+            const total = ANIMALS.length;
+            const avail = ANIMALS.filter(a => a.active).length;
+            const avg = Math.round(ANIMALS.reduce((s, a) => s + a.price, 0) / ANIMALS.length);
+            document.getElementById('s-total').textContent = total;
+            document.getElementById('s-avail').textContent = avail;
+            document.getElementById('s-orders').textContent = ORDERS.length;
+            document.getElementById('s-avgprice').textContent = avg.toLocaleString();
+
+            // chart
+            const chartEl = document.getElementById('overviewChart');
+            const chartX = document.getElementById('overviewChartX');
+            const maxCnt = Math.max(...CATS_DEF.map(c => ANIMALS.filter(a => a.cat === c.k).length));
+            chartEl.innerHTML = CATS_DEF.map(c => {
+                const cnt = ANIMALS.filter(a => a.cat === c.k).length;
+                const h = maxCnt > 0 ? Math.round((cnt / maxCnt) * 160) : 0;
+                return `<div class="bar" style="height:${h}px" title="${c.ar}: ${cnt}"><span class="bar-val">${cnt}</span></div>`;
+            }).join('');
+            chartX.innerHTML = CATS_DEF.map(c => `<span>${c.em}</span>`).join('');
+
+            // cats overview
+            document.getElementById('overviewCats').innerHTML = CATS_DEF.map(c => {
+                const cnt = ANIMALS.filter(a => a.cat === c.k).length;
+                const pct = Math.round((cnt / ANIMALS.length) * 100);
+                return `<div style="margin-bottom:12px">
+  <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+    <span>${c.em} ${c.ar}</span><span style="color:var(--ac);font-weight:700">${cnt}</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:var(--ac)"></div></div>
+</div>`;
+            }).join('');
+
+            // recent 5
+            const recent = ANIMALS.slice(-5).reverse();
+            document.getElementById('recentAnimals').innerHTML = `<thead><tr><th>الحيوان</th><th>القسم</th><th>السعر</th><th>الشارة</th></tr></thead><tbody>` +
+                recent.map(a => `<tr>
+  <td class="td-name"><img src="${a.img}" class="td-img" onerror="this.style.display='none'">${a.ar}</td>
+  <td>${CATS_DEF.find(c => c.k === a.cat)?.em} ${CATS_DEF.find(c => c.k === a.cat)?.ar || a.cat}</td>
+  <td class="price-cell">${a.price.toLocaleString()} جنيه</td>
+  <td><span class="td-badge ${a.bdg === 'pop' ? 'b-pop' : a.bdg === 'new' ? 'b-new' : 'b-avail'}">${a.bdg === 'pop' ? 'الأكثر طلباً' : a.bdg === 'new' ? 'جديد' : 'متاح'}</span></td>
+</tr>`).join('') + '</tbody>';
+        }
+
+        // ── ANIMALS TABLE ──
+        function renderAnimalsTable() {
+            const q = (document.getElementById('animalSearch')?.value || '').toLowerCase();
+            const cf = document.getElementById('animalCatFilter')?.value || 'all';
+            let list = ANIMALS.filter(a => {
+                const mq = !q || a.ar.includes(q) || a.en.toLowerCase().includes(q);
+                const mc = cf === 'all' || a.cat === cf;
+                return mq && mc;
+            });
+            // populate cat filter
+            const sel = document.getElementById('animalCatFilter');
+            if (sel && sel.options.length <= 1) {
+                CATS_DEF.forEach(c => { const o = document.createElement('option'); o.value = c.k; o.textContent = c.em + ' ' + c.ar; sel.appendChild(o); });
+            }
+            document.getElementById('animalsTbody').innerHTML = list.map(a => `<tr>
+  <td class="td-name">
+    <img src="${a.img}" class="td-img" loading="lazy" onerror="this.style.display='none'">
+    <div><div>${a.ar}</div><div style="font-size:11px;color:var(--tx3);font-weight:400">${a.en}</div></div>
+  </td>
+  <td>${CATS_DEF.find(c => c.k === a.cat)?.em || ''} ${CATS_DEF.find(c => c.k === a.cat)?.ar || a.cat}</td>
+  <td class="price-cell">${a.price.toLocaleString()}</td>
+  <td><span class="td-badge ${a.bdg === 'pop' ? 'b-pop' : a.bdg === 'new' ? 'b-new' : 'b-avail'}">${a.bdg === 'pop' ? 'الأكثر طلباً' : a.bdg === 'new' ? 'جديد' : 'متاح'}</span></td>
+  <td><button class="btn-toggle ${a.active ? 'on' : ''}" onclick="toggleAnimal(${a.id})">${a.active ? '✓ مفعّل' : '× مخفي'}</button></td>
+  <td><div class="action-btns">
+    <button class="btn-edit" onclick="openAnimalForm(${a.id})">✏ تعديل</button>
+    <button class="btn-del" onclick="confirmDelete(${a.id})">🗑</button>
+  </div></td>
+</tr>`).join('');
+        }
+
+        // ── ANIMAL FORM ──
+        function openAnimalForm(id = null) {
+            const f = id ? ANIMALS.find(a => a.id === id) : null;
+            document.getElementById('animalFormTitle').textContent = id ? '✏️ تعديل الحيوان' : '➕ إضافة حيوان جديد';
+            document.getElementById('af-id').value = id || '';
+            document.getElementById('af-ar').value = f?.ar || '';
+            document.getElementById('af-en').value = f?.en || '';
+            document.getElementById('af-cat').value = f?.cat || 'cats';
+            document.getElementById('af-price').value = f?.price || '';
+            document.getElementById('af-img').value = f?.img || '';
+            document.getElementById('af-dar').value = f?.dar || '';
+            document.getElementById('af-den').value = f?.den || '';
+            document.getElementById('af-bdg').value = f?.bdg || 'avail';
+            document.getElementById('animalOverlay').classList.add('open');
+        }
+        function closeAnimalForm(e) {
+            if (e && e.target !== document.getElementById('animalOverlay')) return;
+            document.getElementById('animalOverlay').classList.remove('open');
+        }
+        function saveAnimal() {
+            const id = document.getElementById('af-id').value;
+            const obj = {
+                ar: document.getElementById('af-ar').value.trim(),
+                en: document.getElementById('af-en').value.trim(),
+                cat: document.getElementById('af-cat').value,
+                price: +document.getElementById('af-price').value,
+                img: document.getElementById('af-img').value.trim(),
+                dar: document.getElementById('af-dar').value.trim(),
+                den: document.getElementById('af-den').value.trim(),
+                bdg: document.getElementById('af-bdg').value,
+                active: true,
+            };
+            if (!obj.ar || !obj.price) { showToast('⚠️ الاسم والسعر مطلوبان'); return; }
+            if (id) {
+                const idx = ANIMALS.findIndex(a => a.id === +id);
+                if (idx !== -1) ANIMALS[idx] = { ...ANIMALS[idx], ...obj };
+                showToast('✅ تم تعديل ' + obj.ar);
+            } else {
+                obj.id = nextId++;
+                ANIMALS.push(obj);
+                showToast('✅ تمت إضافة ' + obj.ar);
+            }
+            closeAnimalForm();
+            renderAnimalsTable();
+            renderOverview();
+        }
+        function toggleAnimal(id) {
+            const a = ANIMALS.find(x => x.id === id);
+            if (a) { a.active = !a.active; renderAnimalsTable(); showToast(a.active ? '✓ تم تفعيل ' + a.ar : '✗ تم إخفاء ' + a.ar); }
+        }
+
+        // ── CONFIRM DELETE ──
+        function confirmDelete(id) {
+            const a = ANIMALS.find(x => x.id === id);
+            document.getElementById('confirmTitle').textContent = 'تأكيد حذف ' + a?.ar;
+            document.getElementById('confirmMsg').textContent = `هل تريد حذف "${a?.ar}" نهائياً؟ لا يمكن التراجع.`;
+            document.getElementById('confirmOkBtn').onclick = () => {
+                ANIMALS = ANIMALS.filter(x => x.id !== id);
+                document.getElementById('confirmOverlay').classList.remove('open');
+                renderAnimalsTable(); renderOverview();
+                showToast('🗑 تم حذف ' + a?.ar);
+            };
+            document.getElementById('confirmOverlay').classList.add('open');
+        }
+
+        // ── CATEGORIES ──
+        function renderCatsAdmin() {
+            document.getElementById('catsAdminGrid').innerHTML = CATS_DEF.map(c => {
+                const cnt = ANIMALS.filter(a => a.cat === c.k).length;
+                return `<div class="cat-admin-card">
+  <div class="cat-admin-left">
+    <span class="cat-em">${c.em}</span>
+    <div><div class="cat-nm">${c.ar}</div><div class="cat-cnt">${cnt} حيوان</div></div>
+  </div>
+  <button class="btn-del" onclick="confirmDelCat('${c.k}')" title="حذف">🗑</button>
+</div>`;
+            }).join('');
+        }
+        function openCatForm() { document.getElementById('catOverlay').classList.add('open'); }
+        function closeCatForm(e) {
+            if (e && e.target !== document.getElementById('catOverlay')) return;
+            document.getElementById('catOverlay').classList.remove('open');
+        }
+        function saveCat() {
+            const ar = document.getElementById('cf-ar').value.trim();
+            const en = document.getElementById('cf-en').value.trim();
+            const k = document.getElementById('cf-key').value.trim();
+            const em = document.getElementById('cf-em').value.trim();
+            if (!ar || !k) { showToast('⚠️ الاسم والمفتاح مطلوبان'); return; }
+            if (CATS_DEF.find(c => c.k === k)) { showToast('⚠️ المفتاح موجود مسبقاً'); return; }
+            CATS_DEF.push({ k, ar, en: en || ar, em: em || '📦' });
+            closeCatForm(); renderCatsAdmin();
+            showToast('✅ تمت إضافة قسم ' + ar);
+        }
+        function confirmDelCat(k) {
+            const c = CATS_DEF.find(x => x.k === k);
+            const cnt = ANIMALS.filter(a => a.cat === k).length;
+            document.getElementById('confirmTitle').textContent = 'حذف قسم ' + c?.ar;
+            document.getElementById('confirmMsg').textContent = `سيتم حذف القسم "${c?.ar}" الذي يحتوي على ${cnt} حيوان. الحيوانات لن تُحذف ولكن ستختفي من القسم.`;
+            document.getElementById('confirmOkBtn').onclick = () => {
+                CATS_DEF = CATS_DEF.filter(x => x.k !== k);
+                document.getElementById('confirmOverlay').classList.remove('open');
+                renderCatsAdmin(); renderOverview();
+                showToast('🗑 تم حذف قسم ' + c?.ar);
+            };
+            document.getElementById('confirmOverlay').classList.add('open');
+        }
+
+        // ── ORDERS ──
+        function renderOrders() {
+            const b = document.getElementById('ordersBody');
+            if (!ORDERS.length) {
+                b.innerHTML = '<div class="empty-dash"><span class="eico">📦</span><p>لا توجد طلبات بعد.<br>الطلبات اللي بتيجي من واتساب هتظهر هنا.</p></div>';
+                return;
+            }
+            b.innerHTML = ORDERS.map(o => `<div class="order-card">
+  <div class="order-head">
+    <span class="order-id">#${o.id}</span>
+    <span style="font-size:13px;color:var(--tx2)">🕐 ${o.time}</span>
+    <span class="order-status os-${o.status}">${o.status === 'new' ? 'جديد' : o.status === 'confirmed' ? 'مؤكد' : 'ملغي'}</span>
+  </div>
+  <div class="order-items">${o.items.map(i => `<span class="order-item-tag">${i.ar} ×${i.qty}</span>`).join('')}</div>
+  <div class="order-meta">
+    <span>👤 <strong>${o.name}</strong></span>
+    <span>📞 <strong>${o.phone}</strong></span>
+    <span>📍 <strong>${o.address}</strong></span>
+    <span class="order-total">💰 ${o.total.toLocaleString()} جنيه</span>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn-edit" onclick="setOrderStatus(${o.id},'confirmed')">✓ تأكيد</button>
+    <button class="btn-del" onclick="setOrderStatus(${o.id},'cancelled')">✗ إلغاء</button>
+    <a href="https://wa.me/${o.phone.replace(/\D/g, '')}" target="_blank" style="display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:7px;background:var(--wa2);border:1px solid rgba(37,211,102,.25);color:var(--wa);font-size:12px;font-weight:600;text-decoration:none">💬 تواصل</a>
+  </div>
+</div>`).join('');
+        }
+        function setOrderStatus(id, status) {
+            const o = ORDERS.find(x => x.id === id);
+            if (o) { o.status = status; renderOrders(); showToast(status === 'confirmed' ? '✅ تم تأكيد الطلب' : '❌ تم إلغاء الطلب'); }
+        }
+        function clearOrders() { ORDERS = []; renderOrders(); updateOrderBadge(); showToast('🗑 تم مسح كل الطلبات'); }
+        function updateOrderBadge() {
+            const n = ORDERS.filter(o => o.status === 'new').length;
+            const b = document.getElementById('ordBadge');
+            b.style.display = n > 0 ? 'inline' : 'none'; b.textContent = n;
+        }
+        function exportOrders() {
+            const csv = 'رقم الطلب,الاسم,الفون,العنوان,الإجمالي,الحالة,الوقت\n' +
+                ORDERS.map(o => `${o.id},${o.name},${o.phone},${o.address},${o.total},${o.status},${o.time}`).join('\n');
+            const a = document.createElement('a');
+            a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+            a.download = 'orders.csv'; a.click();
+        }
+
+        // ── SETTINGS ──
+        function renderQuickStats() {
+            const total = ANIMALS.length;
+            const cats = CATS_DEF.length;
+            const min = Math.min(...ANIMALS.map(a => a.price));
+            const max = Math.max(...ANIMALS.map(a => a.price));
+            const avg = Math.round(ANIMALS.reduce((s, a) => s + a.price, 0) / ANIMALS.length);
+            document.getElementById('quickStats').innerHTML = [
+                ['إجمالي الحيوانات', total, 'var(--ac)'],
+                ['عدد الأقسام', cats, 'var(--pu)'],
+                ['أقل سعر', min.toLocaleString() + ' جنيه', 'var(--gr)'],
+                ['أعلى سعر', max.toLocaleString() + ' جنيه', 'var(--am)'],
+                ['متوسط السعر', avg.toLocaleString() + ' جنيه', 'var(--tx)'],
+            ].map(([l, v, c]) => `<div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid var(--b1)"><span style="color:var(--tx2)">${l}</span><span style="font-weight:700;color:${c}">${v}</span></div>`).join('');
+        }
+        function saveSetting(k) { showToast('✅ تم حفظ الإعدادات'); }
+
+        // ── WHATSAPP PREVIEW ──
+        function refreshWaPreview() {
+            const num = document.getElementById('wa-num')?.value || '201000000000';
+            const greeting = document.getElementById('wa-greeting')?.value || '🐾 طلب جديد';
+            const footer = document.getElementById('wa-footer')?.value || '✅ أرجو التأكيد';
+            const sample = `${greeting}
+━━━━━━━━━━━━━━━━━━━━
+
+👤 اسم العميل: أحمد محمد
+📞 فون 1: 01012345678
+📞 فون 2: 01198765432
+📍 العنوان: القاهرة، مدينة نصر، شارع الجيش، رقم 25
+
+━━━━━━━━━━━━━━━━━━━━
+🛒 الحيوانات المطلوبة (2 حيوان):
+  • قط شيرازي × 1  ─  1,750 جنيه
+  • هاسكي × 1  ─  3,000 جنيه
+
+━━━━━━━━━━━━━━━━━━━━
+💰 الإجمالي: 4,750 جنيه مصري
+━━━━━━━━━━━━━━━━━━━━
+${footer}`;
+            document.getElementById('waMsgPreview').textContent = sample;
+        }
+        function saveWaSettings() { showToast('✅ تم حفظ إعدادات واتساب'); refreshWaPreview(); }
+
+        // ── SIMULATE INCOMING ORDER (for demo) ──
+        function addDemoOrder() {
+            const sampleAnimals = ANIMALS.slice(0, 3);
+            const total = sampleAnimals.reduce((s, a) => s + a.price, 0);
+            ORDERS.unshift({
+                id: Date.now(),
+                name: 'محمد خالد',
+                phone: '01012345678',
+                address: 'القاهرة، مدينة نصر',
+                items: sampleAnimals.map(a => ({ ar: a.ar, qty: 1 })),
+                total,
+                status: 'new',
+                time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' — ' + new Date().toLocaleDateString('ar-EG')
+            });
+            updateOrderBadge();
+            document.getElementById('s-orders').textContent = ORDERS.length;
+            showToast('📦 طلب جديد وارد!', 3000);
+        }
+
+        // ── MOBILE MENU ──
+        function openMobMenu() {
+            document.getElementById('sidebar').classList.add('mob-open');
+            document.getElementById('mobOv').classList.add('show');
+        }
+        function closeMobMenu() {
+            document.getElementById('sidebar').classList.remove('mob-open');
+            document.getElementById('mobOv').classList.remove('show');
+        }
+
+        // ── TOAST ──
+        let tt;
+        function showToast(msg, dur = 2400) {
+            document.getElementById('toastMsg').textContent = msg;
+            const t = document.getElementById('toast');
+            t.classList.add('show');
+            clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), dur);
+        }
+
+        // ── INIT ──
+        renderOverview();
+        refreshWaPreview();
+
+        // Simulate a demo order every 30s for demo purposes
+        setTimeout(() => { addDemoOrder(); }, 8000);
+    </script>
+</body>
+
+</html>
